@@ -1,0 +1,134 @@
+# main.py
+# Lab Equipment Loans - run this file to start the program.
+
+from equipment import Laptop, ArduinoKit
+from storage import load_items, save_items
+
+
+def ask_int(prompt):
+    # Returns a whole number, or None if the input was wrong
+    text = input(prompt).strip()
+    if text.isdigit():
+        return int(text)
+    print("Please enter a whole number.")
+    return None 
+
+
+def find_item(items):
+    item_id = input("Item ID: ").strip().upper()
+    if item_id in items:
+        return items[item_id]
+    print("No item with that ID.")
+    return None
+
+
+def show_list(item_list):
+    if len(item_list) == 0:
+        print("Nothing to show.")
+        return
+    for item in item_list:
+        print(item)
+
+
+def add_item(items):
+    print("1. Laptop   2. Arduino kit")
+    choice = input("Type: ").strip()
+    item_id = input("New ID (e.g. L4): ").strip().upper()
+    if item_id == "" or item_id in items:
+        print("ID is empty or already used.")
+        return
+    name = input("Name: ").strip()
+    if name == "":
+        print("Name cannot be empty.")
+        return
+    if choice == "1":
+        item = Laptop(item_id, name)
+    elif choice == "2":
+        item = ArduinoKit(item_id, name)
+    else:
+        print("Wrong type.")
+        return
+    items[item_id] = item
+    print("Item added.")
+
+
+def lend_item(items):
+    item = find_item(items)
+    if item is None:
+        return
+    student = input("Student name: ")
+    days = ask_int(f"Days (max {item.max_days()}): ")
+    if days is not None and item.lend(student, days):
+        print("Loan saved. Due on", item.get_due())
+
+
+def return_item(items):
+    item = find_item(items)
+    if item is not None and item.give_back():
+        print("Item returned.")
+
+
+def rename_item(items):
+    item = find_item(items)
+    if item is None:
+        return
+    if item.set_name(input("New name: ")):
+        print("Name updated.")
+
+
+def search_items(items):
+    word = input("Search name or student: ").strip().lower()
+    found = []
+    for item in items.values():
+        if word in item.get_name().lower() or word in item.get_borrower().lower():
+            found.append(item)
+    show_list(found)
+
+
+def overdue_items(items):
+    late = []
+    for item in items.values():
+        if item.is_overdue():
+            late.append(item)
+    return late
+
+
+def main():
+    items = load_items()
+    while True:
+        print("\n--- Lab Equipment Loans ---")
+        print("1. View all items")
+        print("2. Add item")
+        print("3. Lend item")
+        print("4. Return item")
+        print("5. Rename item")
+        print("6. Search")
+        print("7. Show overdue loans")
+        print("0. Save and exit")
+        choice = input("Choose: ").strip()
+
+        if choice == "1":
+            show_list(list(items.values()))
+        elif choice == "2":
+            add_item(items)
+        elif choice == "3":
+            lend_item(items)
+        elif choice == "4":
+            return_item(items)
+        elif choice == "5":
+            rename_item(items)
+        elif choice == "6":
+            search_items(items)
+        elif choice == "7":
+            show_list(overdue_items(items))
+        elif choice == "0":
+            if save_items(items):
+                print("Saved. Bye!")
+            break
+        else:
+            print("Please choose 0 to 7.")
+
+        save_items(items)  # save after every change too
+
+
+main()
