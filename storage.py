@@ -2,7 +2,7 @@
 # Saving and loading the equipment list to a CSV file.
 
 import csv
-from equipment import Laptop, ArduinoKit
+from equipment import Laptop, ArduinoKit, RaspberryPiKit
 
 FILE_NAME = "loans.csv"
 
@@ -13,6 +13,8 @@ def make_item(kind, item_id, name):
         return Laptop(item_id, name)
     if kind == "Arduino":
         return ArduinoKit(item_id, name)
+    if kind == "Raspberry Pi":
+        return RaspberryPiKit(item_id, name)
     return None
 
 

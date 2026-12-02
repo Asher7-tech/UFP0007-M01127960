@@ -4,7 +4,7 @@
 from datetime import date, timedelta
 
 
-class Item:
+class Equipment:                  # was: class Item:
     """Parent class for any piece of lab equipment."""
 
     def __init__(self, item_id, name):
@@ -96,7 +96,7 @@ class Item:
         return text
 
 
-class Laptop(Item):
+class Laptop(Equipment):                 # was: class Laptop(Item):
     """Laptops can only be kept for a short time."""
 
     def kind(self):
@@ -105,7 +105,7 @@ class Laptop(Item):
     def max_days(self):
         return 3
 
-class ArduinoKit(Item):
+class ArduinoKit(Equipment):           # was: class ArduinoKit(Item):
     """Arduino kits can be kept for a whole project."""
 
     def kind(self):
@@ -113,8 +113,8 @@ class ArduinoKit(Item):
 
     def max_days(self):
         return 14
-        
-class RaspberryPiKit(Item):
+
+class RaspberryPiKit(Equipment):          # was: class RaspberryPiKit(Item):
     """Raspberry Pi kits can be kept for a whole project."""
 
     def kind(self):
