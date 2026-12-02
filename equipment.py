@@ -105,12 +105,20 @@ class Laptop(Item):
     def max_days(self):
         return 3
 
-
 class ArduinoKit(Item):
     """Arduino kits can be kept for a whole project."""
 
     def kind(self):
         return "Arduino"
+
+    def max_days(self):
+        return 14
+        
+class RaspberryPiKit(Item):
+    """Raspberry Pi kits can be kept for a whole project."""
+
+    def kind(self):
+        return "Raspberry Pi"
 
     def max_days(self):
         return 14
