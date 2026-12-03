@@ -76,3 +76,24 @@ python3 web.py
 
 Then open http://localhost:8000 in a browser. Press `Ctrl+C` in the terminal to stop it. This is an extra and is not needed to use the main program.
 
+For the marker: how to access and run this project
+
+This project can be reached in two ways. Both contain the same code.
+
+1. The ZIP file (uploaded to My Learning)
+Unzip UFP0007_[studentnumber]_Code.zip.
+Open a terminal inside the unzipped folder (the one that contains main.py).
+Run the program:
+python3 main.py
+
+No installation is needed. The program uses only the standard Python library, and Python 3.7 or newer is enough. 4. To run the tests:
+
+python3 -m unittest test_equipment -v
+
+Optional web page: run python3 web.py and open http://localhost:8000.
+
+The program must be run from inside its own folder, because it reads and writes loans.csv there. Using the program changes loans.csv. To get the original sample data back, unzip the file again.
+
+Use of GitHub	The commit history, and this README
+Testing and debugging	test_plan.md and test_equipment.py
+Report	The Word report uploaded separately to My Learning
