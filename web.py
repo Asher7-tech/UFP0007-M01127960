@@ -8,7 +8,7 @@ from html import escape
 from http.server import HTTPServer, BaseHTTPRequestHandler
 from urllib.parse import urlparse, parse_qs
 
-from equipment import Laptop, ArduinoKit
+from equipment import Laptop, ArduinoKit, RaspberryPiKit
 from storage import load_items, save_items
 
 items = load_items()
@@ -81,7 +81,8 @@ def build_page(item_list):
 <h3>Add item</h3>
 <form method="post" action="/add">
   <select name="type"><option value="1">Laptop</option>
-  <option value="2">Arduino kit</option></select>
+  <option value="2">Arduino kit</option>
+  <option value="3">Raspberry Pi kit</option></select>  # new
   <input name="id" placeholder="ID e.g. L4">
   <input name="name" placeholder="Name">
   <button>Add</button>
@@ -119,8 +120,10 @@ def do_action(path, get):
             return "Name cannot be empty."
         if get("type") == "1":
             items[item_id] = Laptop(item_id, name)
-        else:
+        elif get("type") == "2":
             items[item_id] = ArduinoKit(item_id, name)
+        else:
+            items[item_id] = RaspberryPiKit(item_id, name)
         return "Item added."
 
     if item_id not in items:
