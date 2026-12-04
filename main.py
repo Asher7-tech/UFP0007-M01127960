@@ -15,6 +15,7 @@ def ask_int(prompt):
 
 
 def find_item(items):
+    # .upper() so "l1" and "L1" find the same item
     item_id = input("Item ID: ").strip().upper()
     if item_id in items:
         return items[item_id]
@@ -34,6 +35,7 @@ def add_item(items):
     print("1. Laptop   2. Arduino kit")
     choice = input("Type: ").strip()
     item_id = input("New ID (e.g. L4): ").strip().upper()
+    # IDs are the dictionary keys, so each one must be unique
     if item_id == "" or item_id in items:
         print("ID is empty or already used.")
         return
@@ -41,6 +43,7 @@ def add_item(items):
     if name == "":
         print("Name cannot be empty.")
         return
+    # Each choice makes a different child class from the same parent
     if choice == "1":
         item = Laptop(item_id, name)
     elif choice == "2":
@@ -58,6 +61,7 @@ def lend_item(items):
         return
     student = input("Student name: ")
     days = ask_int(f"Days (max {item.max_days()}): ")
+    # lend() checks everything else and prints its own error message
     if days is not None and item.lend(student, days):
         print("Loan saved. Due on", item.get_due())
 
@@ -69,6 +73,7 @@ def return_item(items):
 
 
 def rename_item(items):
+    # This is the program's "update" feature. It allows the user to change the name of an item.
     item = find_item(items)
     if item is None:
         return
@@ -86,6 +91,7 @@ def search_items(items):
 
 
 def overdue_items(items):
+    # Builds a list of items that are overdue; show_list() prints it
     late = []
     for item in items.values():
         if item.is_overdue():
@@ -95,7 +101,7 @@ def overdue_items(items):
 
 def main():
     items = load_items()
-    while True:
+    while True: # keeps the menu running until the user chooses to 0
         print("\n--- Lab Equipment Loans ---")
         print("1. View all items")
         print("2. Add item")
@@ -107,6 +113,7 @@ def main():
         print("0. Save and exit")
         choice = input("Choose: ").strip()
 
+        # Each menu option calls a function to handle that option. The functions are defined above.
         if choice == "1":
             show_list(list(items.values()))
         elif choice == "2":
@@ -126,7 +133,7 @@ def main():
                 print("Saved. Bye!")
             break
         else:
-            print("Please choose 0 to 7.")
+            print("Please choose 0 to 7.")  #handles wrong menu input
 
         save_items(items)  # save after every change too
 

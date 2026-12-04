@@ -12,6 +12,46 @@ You need Python 3.7 or newer. Open a terminal in the project folder and run:
 ```
 python3 main.py
 ```
+<<<<<<< HEAD
+
+For the marker: how to access and run this project
+
+This project can be reached in two ways. Both contain the same code.
+
+1. The ZIP file (uploaded to My Learning)
+Unzip UFP0007_M01127960_Code.zip.
+Open a terminal inside the unzipped folder (the one that contains main.py).
+Run the program:
+python3 main.py
+
+No installation is needed. The program uses only the standard Python library, and Python 3.7 or newer is enough. 4. To run the tests:
+
+python3 -m unittest test_equipment -v
+
+Optional web page: run python3 web.py and open http://localhost:8000.
+
+The program must be run from inside its own folder, because it reads and writes loans.csv there. Using the program changes loans.csv. To get the original sample data back, unzip the file again.
+
+The Github repository
+Repository: https://github.com/Asher7-tech/UFP0007-M01127960 (private)
+Access: the module leader has been added as a collaborator. Accept the invitation from your GitHub notifications or email, then open the link above while signed in.
+To view the commit history: open the repository, then click Commits. The history shows the program being built step by step, with a message on each commit.
+To download a copy:
+git clone https://github.com/Asher7-tech/UFP0007-M01127960.git
+cd UFP0007-M01127960
+python3 main.py
+To read the history in a terminal: git log --oneline
+
+Only commits made before the deadline (Sunday 6 December 2026) count.
+
+Where to find each part of the marking criteria
+Criterion	Where to look
+Working program	main.py, storage.py, loans.csv
+Classes and objects	equipment.py
+Use of GitHub	The commit history, and this README
+Testing and debugging	test_plan.md and test_equipment.py
+Report	The Word report uploaded separately to My Learning
+
 
 (On Windows, use `python main.py`.) The menu keeps running until you choose `0`.
 
@@ -77,26 +117,4 @@ python3 web.py
 Then open http://localhost:8000 in a browser. Press `Ctrl+C` in the terminal to stop it. This is an extra and is not needed to use the main program.
 <<<<<<< HEAD
 
-For the marker: how to access and run this project
 
-This project can be reached in two ways. Both contain the same code.
-
-1. The ZIP file (uploaded to My Learning)
-Unzip UFP0007_[studentnumber]_Code.zip.
-Open a terminal inside the unzipped folder (the one that contains main.py).
-Run the program:
-python3 main.py
-
-No installation is needed. The program uses only the standard Python library, and Python 3.7 or newer is enough. 4. To run the tests:
-
-python3 -m unittest test_equipment -v
-
-Optional web page: run python3 web.py and open http://localhost:8000.
-
-The program must be run from inside its own folder, because it reads and writes loans.csv there. Using the program changes loans.csv. To get the original sample data back, unzip the file again.
-
-Use of GitHub	The commit history, and this README
-Testing and debugging	test_plan.md and test_equipment.py
-Report	The Word report uploaded separately to My Learning
-=======
->>>>>>> 073b297 (readme)
