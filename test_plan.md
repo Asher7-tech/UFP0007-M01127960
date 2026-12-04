@@ -52,8 +52,10 @@ Test types: **Normal** (expected input), **Boundary** (values at the edge of wha
 
 ## Bugs found and fixed
 
-*(Write your own here. Describe a bug you really found, how you found it with the debugger in VS Code, and the fix.)*
-
-| Bug | How I found it | Fix |
-|-----|----------------|-----|
-| | | |
+| # | Bug | Cause | How it was found | Fix | Retest |
+|---|-----|-------|------------------|-----|--------|
+| 1 | `ImportError: cannot import name 'Equipment'` when running `test_equipment.py` | The parent class in `equipment.py` was still called `Item` | The VS Code debugger stopped on line 12 and showed the exception | Renamed `Item` to `Equipment`, and changed `Laptop(Item)` and `ArduinoKit(Item)` to use `Equipment` | All 18 tests pass |
+| 2 | `NameError: name 'Equipment' is not defined` (2 tests errored, line 98) | The import line in the test file was missing `Equipment` and `RaspberryPiKit` | The terminal traceback pointed to line 98 | Restored the import line and made sure `RaspberryPiKit` exists in `equipment.py` | All 18 tests pass |
+| 3 | `IndentationError` at line 38 of `test_equipment.py` | Tabs and spaces were mixed when the code was copied in | Python reported the exact line | Used "Convert Indentation to Spaces" (4 spaces) in VS Code | File compiles and tests run |
+| 4 | `OSError: [Errno 48] Address already in use` when starting `web.py` | An older copy of `web.py` was still running on port 8000 | The debugger's exception popup on the `HTTPServer(...)` line | Found the process with `lsof -i :8000`, stopped it with `kill`, and restarted `web.py` | Page loads at localhost:8000 |
+| 5 | Git push failed and the rebase stopped with "Permission denied" | `__pycache__/*.pyc` files had been committed | Git's error messages in the terminal | Ran `git rm -r --cached __pycache__`, added a `.gitignore`, and finished the rebase | Push succeeded, no `__pycache__` on GitHub |
