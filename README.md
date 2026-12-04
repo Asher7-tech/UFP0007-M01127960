@@ -75,6 +75,7 @@ python3 web.py
 ```
 
 Then open http://localhost:8000 in a browser. Press `Ctrl+C` in the terminal to stop it. This is an extra and is not needed to use the main program.
+<<<<<<< HEAD
 
 For the marker: how to access and run this project
 
@@ -97,3 +98,5 @@ The program must be run from inside its own folder, because it reads and writes 
 Use of GitHub	The commit history, and this README
 Testing and debugging	test_plan.md and test_equipment.py
 Report	The Word report uploaded separately to My Learning
+=======
+>>>>>>> 073b297 (readme)

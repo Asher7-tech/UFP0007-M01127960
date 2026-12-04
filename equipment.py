@@ -8,10 +8,13 @@ class Equipment:                  # was: class Item:
     """Parent class for any piece of lab equipment."""
 
     def __init__(self, item_id, name):
+      # Double underscores make these attributes private (encapsulation),
+      # so other code can only change them through the methods below.
         self.__item_id = item_id
         self.__name = "Unnamed"
-        self.__borrower = ""
-        self.__due = ""
+        self.__borrower = ""  # empty text means the item is available
+        self.__due = ""       # due date stored as text, e.g. "2026-12-04"
+         # Use set_name() so the name is checked even when the object is created
         self.set_name(name)
 
     # ----- getters -----
@@ -29,10 +32,10 @@ class Equipment:                  # was: class Item:
 
     # ----- setters that check the value -----
     def set_name(self, name):
-        name = name.strip()
+        name = name.strip() # remove spaces so "   " counts as empty
         if name == "":
             print("Name cannot be empty.")
-            return False
+            return False    # False tells the menu the change failed
         self.__name = name
         return True
 
