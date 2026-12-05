@@ -88,7 +88,7 @@ A loan is overdue only **after** its due date. An item due today is still on tim
 | `equipment.py` | The classes: `Equipment` (parent) and `Laptop`, `ArduinoKit`, `RaspberryPiKit` (children) |
 | `storage.py` | Saving and loading the data in a CSV file |
 | `loans.csv` | The saved data (made-up). Loaded when the program starts. |
-| `test_equipment.py` | 18 automated tests (`unittest`) |
+| `test_equipment.py` | 24 automated tests (`unittest`) |
 | `test_plan.md` | The test plan, with inputs, expected results and actual results |
 | `web.py` | Optional extra: a simple web page version (see below) |
 
