@@ -88,6 +88,13 @@ class Equipment:                  # was: class Item:
             return False
         return date.fromisoformat(self.__due) < date.today()
 
+         # ----- saving -----
+    def to_row(self):
+        # The values needed to make this object again, with the kind first.
+        # storage.py writes this list as one line of the CSV file.
+        return [self.kind(), self.__item_id, self.__name,
+                self.__borrower, self.__due]
+                
     def __str__(self):
         text = f"{self.get_id():<5} {self.kind():<8} {self.get_name():<20}"
         if self.is_on_loan():
