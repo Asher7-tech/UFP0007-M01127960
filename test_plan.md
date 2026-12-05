@@ -36,6 +36,12 @@ Test types: **Normal** (expected input), **Boundary** (values at the edge of wha
 | 16 | Normal | Save and load a file | Save a laptop and a lent Pi kit, then load the file | Both items come back with the correct classes, borrower and due date | Items loaded correctly | Pass |
 | 17 | Invalid | Missing save file | `load_items("does_not_exist.csv")` | Empty dictionary, no crash | Returned an empty dictionary | Pass |
 | 18 | Invalid | Broken rows in the file | A file with one valid row, one broken line and one unknown type | Only the valid row is loaded | Only `L1` was loaded | Pass |
+| 19 | Normal | to_row() | Laptop L1 lent to "Ana" for 2 days, then to_row() | List starts with Laptop, L1, Dell, Ana, then the due date | Matched | Pass | 
+| 20 | Normal | row_to_item() round trip | Lend a Pi kit, call to_row(), rebuild it with row_to_item() | Same class (RaspberryPiKit) and identical to_row() | Matched | Pass | 
+| 21 | Invalid | row_to_item() bad rows | A row with 2 values; a row with unknown type Toaster | Both return None | Both returned None | Pass | 
+| 22 | Boundary | ask_int limits | Input 3 and 1 with range 1 to 3 | Returns 3 and 1 | Returned 3 and 1 | Pass | 
+| 23 | Invalid | ask_int letters and empty | Input abc, empty text and 2.5 | Returns None with a message, no crash | Returned None each time | Pass | 
+| 24 | Invalid | ask_int out of range | Input 0, 4, -1 and 999 with range 1 to 3 | Returns None with a message | Returned None each time | Pass |
 
 ## Part B - Menu tests (typed into `main.py`)
 
@@ -59,3 +65,8 @@ Test types: **Normal** (expected input), **Boundary** (values at the edge of wha
 | 3 | `IndentationError` at line 38 of `test_equipment.py` | Tabs and spaces were mixed when the code was copied in | Python reported the exact line | Used "Convert Indentation to Spaces" (4 spaces) in VS Code | File compiles and tests run |
 | 4 | `OSError: [Errno 48] Address already in use` when starting `web.py` | An older copy of `web.py` was still running on port 8000 | The debugger's exception popup on the `HTTPServer(...)` line | Found the process with `lsof -i :8000`, stopped it with `kill`, and restarted `web.py` | Page loads at localhost:8000 |
 | 5 | Git push failed and the rebase stopped with "Permission denied" | `__pycache__/*.pyc` files had been committed | Git's error messages in the terminal | Ran `git rm -r --cached __pycache__`, added a `.gitignore`, and finished the rebase | Push succeeded, no `__pycache__` on GitHub |
+ 6 | `NameError: name '_name_' is not defined` on line 141 of `main.py` | Single underscores were typed instead of double in `if __name__ == "__main__":` | The debugger stopped on line 141 and showed the exception | Changed `_name_` and `"_main_"` to `__name__` and `"__main__"` | The menu starts and the tests can import `main.py` |
+| 7 | `NameError: name 'patch' is not defined` (5 tests errored) | The test file was missing the imports for `patch` and `row_to_item` | The terminal traceback named `patch` on line 161 | Added `from unittest.mock import patch` and imported `row_to_item` from `storage` | Tests run again |
+| 8 | Test 24 failed: `0 is not None` | In `ask_int`, the range check printed a message but had no `return None`, so the function went on to `return number` | Unit test 24 failed | Added `return None` inside the range-check `if` | Test 24 passes |
+| 9 | `load_items()` returned an empty dictionary; tests 16 and 18 failed (`[] != ['L1']`) | The code after `continue` was indented inside the `if len(row) != 5:` block, so it never ran | Unit tests 16 and 18 failed | Re-indented the loop body so only `continue` sits inside the `if` | Tests 16 and 18 pass |
+| 10 | Only 23 tests ran instead of 24 | `def test_19...` had an extra space of indentation, so Python did not collect it as a test | The test count was one short, and `grep -n "def test_"` showed line 136 offset from the others | Removed the extra space so it lines up with the other tests | Ran 24 tests, OK |
