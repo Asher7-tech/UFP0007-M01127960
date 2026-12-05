@@ -16,6 +16,19 @@ def make_item(kind, item_id, name):
     if kind == "Raspberry Pi":
         return RaspberryPiKit(item_id, name)
     return None
+    
+
+def row_to_item(row):
+    # Turn one CSV row back into an object of the right class.
+    # Returns None if the row is broken, so the caller can skip it.
+    if len(row) != 5:
+        return None
+    item = make_item(row[0], row[1], row[2])
+    if item is None:
+        return None
+    if row[3] != "":
+        item.load_loan(row[3], row[4])
+    return item
 
 
 def save_items(items, file_name=FILE_NAME):
