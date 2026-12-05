@@ -5,13 +5,18 @@ from equipment import Laptop, ArduinoKit
 from storage import load_items, save_items
 
 
-def ask_int(prompt):
+def ask_int(prompt, low, high):
     # Returns a whole number, or None if the input was wrong
     text = input(prompt).strip()
-    if text.isdigit():
-        return int(text)
-    print("Please enter a whole number.")
-    return None 
+    try:
+        number = int(text)
+    except ValueError:
+        print("Please enter a whole number.")
+        return None
+    if number < low or number > high:    # range check
+        print(f"Please enter a number from {low} to {high}.")
+        return None
+    return number    
 
 
 def find_item(items):

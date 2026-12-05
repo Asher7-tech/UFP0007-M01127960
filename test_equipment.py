@@ -6,11 +6,13 @@ import io
 import os
 import tempfile
 import unittest
+from unittest.mock import patch
 from contextlib import redirect_stdout
 from datetime import date, timedelta
 
 from equipment import Equipment, Laptop, ArduinoKit, RaspberryPiKit
-from storage import load_items, save_items
+from storage import load_items, save_items, row_to_item
+from main import ask_int
 
 
 def quiet(func, *args):
@@ -129,6 +131,40 @@ class TestFiles(unittest.TestCase):
         loaded = load_items(path)
         self.assertEqual(list(loaded), ["L1"])
 
+    def test_19_to_row_has_kind_first(self):
+        item = Laptop("L1", "Dell")
+        quiet(item.lend, "Sarah", 2)
+        row = item.to_row()
+        self.assertEqual(row[:4], ["Laptop", "L1", "Dell", "Sarah"])
+        self.assertEqual(row[4], item.get_due())
 
+    def test_20_row_to_item_round_trip(self):
+        original = RaspberryPiKit("R1", "Pi 4 kit")
+        quiet(original.lend, "Cy", 5)
+        copy = row_to_item(original.to_row())
+        self.assertIsInstance(copy, RaspberryPiKit)
+        self.assertEqual(copy.to_row(), original.to_row())
+
+    def test_21_row_to_item_bad_rows_give_none(self):
+        self.assertIsNone(row_to_item(["Laptop", "L1"]))               # too short
+        self.assertIsNone(row_to_item(["Toaster", "T1", "x", "", ""]))  # unknown kind
+
+    # ----- ask_int (Task 6 step 4) -----
+    def test_22_ask_int_valid_and_boundaries(self):
+        with patch("builtins.input", return_value="3"):
+            self.assertEqual(ask_int("Days: ", 1, 3), 3)   # top of range
+        with patch("builtins.input", return_value="1"):
+            self.assertEqual(ask_int("Days: ", 1, 3), 1)   # bottom of range
+
+    def test_23_ask_int_letters_and_empty(self):
+        for text in ("abc", "", "2.5"):
+            with patch("builtins.input", return_value=text):
+                self.assertIsNone(quiet(ask_int, "Days: ", 1, 3))
+
+    def test_24_ask_int_out_of_range(self):
+        for text in ("0", "4", "-1", "999"):
+            with patch("builtins.input", return_value=text):
+                self.assertIsNone(quiet(ask_int, "Days: ", 1, 3)) 
 if __name__ == "__main__":
     unittest.main()
+

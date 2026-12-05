@@ -16,7 +16,7 @@ def make_item(kind, item_id, name):
     if kind == "Raspberry Pi":
         return RaspberryPiKit(item_id, name)
     return None
-    
+
 
 def row_to_item(row):
     # Turn one CSV row back into an object of the right class.
@@ -62,4 +62,4 @@ def load_items(file_name=FILE_NAME):
         print("No save file found. Starting with an empty list.")
     except OSError:
         print("Could not read the save file.")
-    return items
+    return items        
