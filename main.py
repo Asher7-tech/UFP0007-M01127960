@@ -65,7 +65,7 @@ def lend_item(items):
     if item is None:
         return
     student = input("Student name: ")
-    days = ask_int(f"Days (max {item.max_days()}): ")
+    days = ask_int(f"Days (max {item.max_days()}): ", 1, item.max_days())
     # lend() checks everything else and prints its own error message
     if days is not None and item.lend(student, days):
         print("Loan saved. Due on", item.get_due())
