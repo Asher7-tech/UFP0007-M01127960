@@ -143,5 +143,5 @@ def main():
         save_items(items)  # save after every change too
 
 
-if __name__ == "_main_":
- main()
+if __name__ == "__main__":
+    main()
